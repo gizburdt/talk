@@ -15,15 +15,15 @@
         }
     ],
     "require": {
-        "php": "^8.3",
-        "illuminate/http": "^12.0||^13.0",
-        "illuminate/notifications": "^12.0||^13.0",
-        "illuminate/support": "^12.0||^13.0"
+        "php": "^8.5",
+        "illuminate/http": "^13.0",
+        "illuminate/notifications": "^13.0",
+        "illuminate/support": "^13.0"
     },
     "require-dev": {
         "laravel/pint": "^1.0",
         "orchestra/testbench": "^11.2",
-        "pestphp/pest": "^3.0"
+        "pestphp/pest": "^5.0"
     },
     "autoload": {
         "psr-4": {
