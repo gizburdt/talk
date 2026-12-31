@@ -8,6 +8,7 @@ class DiscordMessage implements Arrayable
 {
     /**
      * @param  array<int, DiscordEmbed>  $embeds
+     * @param  array<string, array<int, string>>|null  $allowedMentions
      */
     public function __construct(
         protected ?string $content = null,
@@ -15,6 +16,7 @@ class DiscordMessage implements Arrayable
         protected ?string $avatarUrl = null,
         protected bool $tts = false,
         protected array $embeds = [],
+        protected ?array $allowedMentions = null,
     ) {}
 
     public static function make(?string $content = null): static
@@ -62,6 +64,26 @@ class DiscordMessage implements Arrayable
     }
 
     /**
+     * Limit who gets notified by the mentions in the content. Without arguments nobody is.
+     *
+     * @param  array<int, int|string>  $users
+     * @param  array<int, int|string>  $roles
+     * @param  array<int, string>  $parse  mention types that are always allowed: users, roles or everyone
+     */
+    public function allowedMentions(array $users = [], array $roles = [], array $parse = []): static
+    {
+        $this->allowedMentions = [
+            'parse' => array_values($parse),
+            ...array_filter([
+                'users' => array_map(strval(...), array_values($users)),
+                'roles' => array_map(strval(...), array_values($roles)),
+            ]),
+        ];
+
+        return $this;
+    }
+
+    /**
      * @return array<string, mixed>
      */
     public function toArray(): array
@@ -72,6 +94,7 @@ class DiscordMessage implements Arrayable
             'avatar_url' => $this->avatarUrl,
             'tts' => $this->tts,
             'embeds' => array_map(fn (DiscordEmbed $embed) => $embed->toArray(), $this->embeds),
+            'allowed_mentions' => $this->allowedMentions,
         ]);
     }
 }

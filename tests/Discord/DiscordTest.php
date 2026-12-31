@@ -52,6 +52,29 @@ it('omits empty values', function () {
     expect(DiscordMessage::make('Hello')->toArray())->toBe(['content' => 'Hello']);
 });
 
+it('limits who can be mentioned', function () {
+    $message = DiscordMessage::make('<@42> Hello @everyone')->allowedMentions(users: [42], roles: ['7']);
+
+    expect($message->toArray())->toBe([
+        'content' => '<@42> Hello @everyone',
+        'allowed_mentions' => ['parse' => [], 'users' => ['42'], 'roles' => ['7']],
+    ]);
+});
+
+it('allows types of mentions', function () {
+    expect(DiscordMessage::make('Hello')->allowedMentions(parse: ['everyone'])->toArray())->toBe([
+        'content' => 'Hello',
+        'allowed_mentions' => ['parse' => ['everyone']],
+    ]);
+});
+
+it('can allow no mentions at all', function () {
+    expect(DiscordMessage::make('Hello')->allowedMentions()->toArray())->toBe([
+        'content' => 'Hello',
+        'allowed_mentions' => ['parse' => []],
+    ]);
+});
+
 it('builds an embed', function () {
     $embed = DiscordEmbed::make()
         ->title('Title')
