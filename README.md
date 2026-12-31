@@ -57,6 +57,13 @@ On-demand notifications work too:
 Notification::route('discord', $webhookUrl)->notify(new Deployed);
 ```
 
+Mention a user with `<@id>` in the content, and use `allowedMentions()` to limit who gets notified. Without arguments nobody is:
+
+``` php
+DiscordMessage::make("<@{$userId}> Deployment failed")
+    ->allowedMentions(users: [$userId]);
+```
+
 A failed request (for example an invalid payload) throws an `Illuminate\Http\Client\RequestException`.
 
 ## Testing
